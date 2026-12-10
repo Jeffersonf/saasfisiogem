@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FisioCore — Clínica de Fisioterapia &amp; Estúdio de Pilates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed 64px Command Rail -->
+    <aside class="command-rail" aria-label="Navegação principal">
+      <div class="brand-mark" aria-hidden="true">FC</div>
+      <nav class="rail-nav" id="railNav"></nav>
+    </aside>
+
+    <!-- Main Operational Workspace -->
+    <div class="workspace-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="clinic-crumb">FisioCore <span>Clínica &amp; Pilates</span></div>
+          <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Buscar paciente ou horário">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="search-label">Buscar paciente, CPF ou turma...</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <div class="role-switcher" role="group" aria-label="Simular perfil de acesso (RBAC)">
+            <button type="button" class="role-pill" data-role="gestor">Gestor</button>
+            <button type="button" class="role-pill active" data-role="fisioterapeuta">Fisioterapeuta</button>
+            <button type="button" class="role-pill" data-role="recepcao">Recepção</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+            <svg class="icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainView" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Agenda Inspector Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="inspector-drawer" id="inspectorDrawer" aria-label="Detalhes da sessão ou turma" aria-hidden="true"></aside>
+
+  <!-- Native Modal Dialog (Pix / Receipt / Quick Search / Print Preview) -->
+  <dialog class="fc-dialog" id="appDialog" closedby="any"></dialog>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
