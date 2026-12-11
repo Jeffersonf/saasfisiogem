@@ -6,7 +6,7 @@
   <title>FisioCore — Clínica de Fisioterapia &amp; Estúdio de Pilates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -45,16 +45,13 @@
     </div>
   </div>
 
-  <!-- Agenda Inspector Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-  <aside class="inspector-drawer" id="inspectorDrawer" aria-label="Detalhes da sessão ou turma" aria-hidden="true"></aside>
-
-  <!-- Native Modal Dialog (Pix / Receipt / Quick Search / Print Preview) -->
-  <dialog class="fc-dialog" id="appDialog" closedby="any"></dialog>
+  <!-- Unified Overlay Host (Modals & Side Drawers) -->
+  <div id="overlay"></div>
 
   <!-- Toast Notifications -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
+  <script src="./qrcode.js"></script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
